@@ -4,7 +4,6 @@ server:
 Spring:
   application:
     name: ai-service
-
   data:
     mongodb:
       Uri: mongodb://localhost:27017/fitnessrecommendation
