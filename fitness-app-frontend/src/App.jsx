@@ -11,7 +11,98 @@ import Dashboard from "./components/Dashboard";
 import ActivityList from "./components/ActivityList";
 import ActivityForm from "./components/ActivityForm";
 import RecommendationPanel from "./components/RecommendationPanel";
-import { Trophy, Activity, LogIn } from "lucide-react";
+import { Trophy, Activity, LogIn, Settings, Target, CheckCircle } from "lucide-react";
+
+// ─── Settings Page ─────────────────────────────────────────────────────────
+const SettingsPage = () => {
+  const [weeklyGoal, setWeeklyGoal] = useState(parseInt(localStorage.getItem('weeklyGoal') || '5', 10));
+  const [saved, setSaved] = useState(false);
+  const { tokenData } = useContext(AuthContext);
+
+  const saveGoal = () => {
+    localStorage.setItem('weeklyGoal', weeklyGoal);
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  };
+
+  return (
+    <div className="max-w-2xl space-y-6">
+      <div>
+        <h2 className="text-3xl font-bold font-heading">Settings</h2>
+        <p className="text-text-muted mt-1">Personalize your Flux_Fit experience.</p>
+      </div>
+
+      {/* Weekly Goal */}
+      <div className="fx-glass-card border-white/5 bg-surface/30">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="bg-primary/10 p-3 rounded-xl">
+            <Target className="text-primary w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-bold text-lg">Weekly Workout Goal</h3>
+            <p className="text-text-muted text-sm">How many workouts do you want to complete each week?</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 bg-white/5 rounded-xl p-3 flex-1">
+            {[1,2,3,4,5,6,7].map(n => (
+              <button
+                key={n}
+                onClick={() => setWeeklyGoal(n)}
+                className={`w-10 h-10 rounded-xl font-bold text-sm transition-all ${
+                  weeklyGoal === n
+                    ? 'bg-primary text-white shadow-lg shadow-primary/30 scale-110'
+                    : 'bg-white/5 text-text-muted hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={saveGoal}
+            className="flex items-center gap-2 bg-primary hover:bg-primary-hover px-6 py-3 rounded-xl font-bold transition-all shadow-lg"
+          >
+            {saved ? <><CheckCircle className="w-4 h-4" /> Saved!</> : 'Save Goal'}
+          </button>
+        </div>
+        <p className="text-text-muted text-xs mt-3">Current goal: <strong className="text-primary">{weeklyGoal} workouts/week</strong></p>
+      </div>
+
+      {/* Account Info */}
+      <div className="fx-glass-card border-white/5 bg-surface/30">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="bg-secondary/10 p-3 rounded-xl">
+            <Settings className="text-secondary w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="font-bold text-lg">Account Information</h3>
+            <p className="text-text-muted text-sm">Your Keycloak identity details.</p>
+          </div>
+        </div>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+            <span className="text-text-muted text-sm">Name</span>
+            <span className="font-bold">{tokenData?.given_name || '—'} {tokenData?.family_name || ''}</span>
+          </div>
+          <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+            <span className="text-text-muted text-sm">Email</span>
+            <span className="font-bold">{tokenData?.email || '—'}</span>
+          </div>
+          <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+            <span className="text-text-muted text-sm">Sync with Keycloak</span>
+            <span className="font-bold text-secondary">Active ✓</span>
+          </div>
+          <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+            <span className="text-text-muted text-sm">Units</span>
+            <span className="font-bold text-primary">Metric (kg, km)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+// ───────────────────────────────────────────────────────────────────────────
 
 function App() {
   const { token, tokenData, logIn, isAuthenticated } = useContext(AuthContext);
@@ -37,7 +128,7 @@ function App() {
           <div className="inline-flex p-5 rounded-[1.5rem] bg-gradient-to-br from-primary to-indigo-600 shadow-xl shadow-primary/30 mb-8 transform rotate-6">
             <Activity className="text-white w-10 h-10" />
           </div>
-          <h1 className="text-4xl font-black font-heading mb-4 tracking-tight">Fitness<span className="text-primary">Flow</span></h1>
+          <h1 className="text-4xl font-black font-heading mb-4 tracking-tight">Flux<span className="text-primary">_Fit</span></h1>
           <p className="text-text-muted mb-10 text-lg leading-relaxed font-medium">Your personal microservices-powered fitness companion. Elevate your performance.</p>
           
           <button 
@@ -83,25 +174,7 @@ function App() {
                   <p>Global leaderboards and awards are coming soon!</p>
                </div>
             } />
-            <Route path="/settings" element={
-               <div className="fx-glass-card p-12 max-w-2xl">
-                   <h2 className="text-2xl font-bold mb-8">System Settings</h2>
-                   <div className="space-y-6">
-                      <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
-                         <span>Units</span>
-                         <span className="font-bold text-primary">Metric (kg, km)</span>
-                      </div>
-                      <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl">
-                         <span>Sync with Keycloak</span>
-                         <span className="font-bold text-secondary">Active</span>
-                      </div>
-                      <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl opacity-50 cursor-not-allowed">
-                         <span>Language</span>
-                         <span>English</span>
-                      </div>
-                   </div>
-               </div>
-            } />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

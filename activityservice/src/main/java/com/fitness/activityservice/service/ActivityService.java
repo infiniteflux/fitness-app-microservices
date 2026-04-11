@@ -36,7 +36,8 @@ public class ActivityService {
         Activity activity = Activity.builder()
                 .userId(request.getUserId())
                 .type(request.getType())
-                .duration(request.getCaloriesBurned())
+                .duration(request.getDuration())
+                .CaloriesBurned(request.getCaloriesBurned())
                 .startTime(request.getStartTime())
                 .additionalMetrics(request.getAdditionalMetrics())
                 .build();
@@ -58,6 +59,7 @@ public class ActivityService {
         response.setUserId(activity.getUserId());
         response.setType(activity.getType());
         response.setDuration(activity.getDuration());
+        // Activity entity has 'CaloriesBurned' (capital C) — Lombok generates getCaloriesBurned()
         response.setCaloriesBurned(activity.getCaloriesBurned());
         response.setStartTime(activity.getStartTime());
         response.setAdditionalMetrics(activity.getAdditionalMetrics());

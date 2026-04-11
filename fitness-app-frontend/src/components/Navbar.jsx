@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { AuthContext } from 'react-oauth2-code-pkce';
-import { LogOut, User, Bell, Search } from 'lucide-react';
+import { LogOut, User, Bell, Search, Zap } from 'lucide-react';
 
 const Navbar = () => {
   const { tokenData, logOut } = useContext(AuthContext);
@@ -8,10 +8,10 @@ const Navbar = () => {
   return (
     <nav className="fx-glass fixed top-0 w-full z-50 px-6 py-4 flex items-center justify-between border-b border-white/10">
       <div className="flex items-center gap-2">
-        <div className="bg-primary p-2 rounded-lg">
-          <div className="w-6 h-6 bg-white rounded-sm transform rotate-45"></div>
+        <div className="bg-gradient-to-br from-primary to-indigo-600 p-2 rounded-lg shadow-lg shadow-primary/30">
+          <Zap className="w-5 h-5 text-white" />
         </div>
-        <span className="text-2xl font-bold tracking-tight font-heading">Fitness<span className="text-primary">Flow</span></span>
+        <span className="text-2xl font-bold tracking-tight font-heading">Flux<span className="text-primary">_Fit</span></span>
       </div>
 
       <div className="flex-1 max-w-xl mx-12 hidden md:block">
@@ -34,7 +34,7 @@ const Navbar = () => {
         <div className="flex items-center gap-4 pl-6 border-l border-white/10">
           <div className="text-right hidden sm:block">
             <p className="text-sm font-semibold">{tokenData?.given_name || 'Fitness User'}</p>
-            <p className="text-xs text-text-muted capitalize">{tokenData?.role || 'Goal: Weight Loss'}</p>
+            <p className="text-xs text-text-muted capitalize">{tokenData?.email || 'Athlete'}</p>
           </div>
           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center border-2 border-white/20">
              <User className="text-white w-5 h-5" />

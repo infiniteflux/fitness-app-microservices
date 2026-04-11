@@ -87,13 +87,13 @@ const ActivityList = () => {
                 <div className="flex items-center gap-2 text-text-muted text-xs mb-1">
                    <Clock className="w-3 h-3" /> Duration
                 </div>
-                <span className="font-bold text-lg">{activity.duration} <span className="text-xs font-normal text-text-muted">min</span></span>
+                <span className="font-bold text-lg">{activity.duration ?? '—'} <span className="text-xs font-normal text-text-muted">min</span></span>
               </div>
               <div className="p-3 rounded-lg bg-white/5">
                 <div className="flex items-center gap-2 text-accent text-xs mb-1">
                    <Flame className="w-3 h-3" /> Calories
                 </div>
-                <span className="font-bold text-lg text-accent">{activity.CaloriesBurned ?? activity.caloriesBurned} <span className="text-xs font-normal text-text-muted">kcal</span></span>
+                <span className="font-bold text-lg text-accent">{activity.caloriesBurned ?? activity.CaloriesBurned ?? '—'} <span className="text-xs font-normal text-text-muted">kcal</span></span>
               </div>
             </div>
 

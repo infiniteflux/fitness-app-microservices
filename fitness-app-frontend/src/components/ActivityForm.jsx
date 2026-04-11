@@ -39,7 +39,7 @@ const ActivityForm = ({ onActivitiesAdded }) => {
       await axios.post('http://localhost:8080/api/activities', {
         type: formData.type,
         duration: parseInt(formData.duration, 10),
-        CaloriesBurned: parseInt(formData.caloriesBurned, 10),
+        caloriesBurned: parseInt(formData.caloriesBurned, 10),
         userId: userId,
         startTime: new Date(formData.startTime).toISOString(),
         additionalMetrics: {}
